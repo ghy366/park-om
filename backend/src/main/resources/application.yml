@@ -1,0 +1,110 @@
+server:
+  port: 8081
+  servlet:
+    context-path: /api
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+  tomcat:
+    uri-encoding: UTF-8
+
+spring:
+  application:
+    name: park-om
+  profiles:
+    active: local
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/${MYSQL_DB:park_om}?useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai&rewriteBatchedStatements=true
+    username: ${MYSQL_USER:park_om_user}
+    password: ${MYSQL_PASSWORD:}
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      idle-timeout: 300000
+      connection-timeout: 30000
+      max-lifetime: 1800000
+      connection-test-query: SELECT 1
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    default-property-inclusion: non_null
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 30MB
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 3000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: com.park.om.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: false
+    default-enum-type-handler: org.apache.ibatis.type.EnumOrdinalTypeHandler
+  global-config:
+    banner: false
+    db-config:
+      id-type: assign_id
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+  default-flat-param-object: true
+
+park:
+  jwt:
+    # 密钥从环境变量 JWT_SECRET 或 application-local.yml 读取，代码中不硬编码
+    # 未配置时应用启动会直接失败并给出提示，避免使用弱默认密钥
+    secret: ${JWT_SECRET:}
+    expire-minutes: 720
+    remember-expire-minutes: 10080
+    header: Authorization
+    prefix: "Bearer "
+  upload:
+    path: ${UPLOAD_PATH:./uploads}
+    url-prefix: /api/files
+  order:
+    auto-close-hours: 72
+
+# ---------------------------------------------------------------
+# 内置 AI 助手（/api/ai/**）
+# 默认走 Intern-AI 免费模型通道（OpenAI 兼容），密钥只放 application-local.yml。
+# 备用模型：qwen3.8-27b（同网关）；也可用环境变量整体切换：
+#   AI_BASE_URL / AI_MODEL / AI_API_KEY
+# ---------------------------------------------------------------
+ai:
+  channel-name: ${AI_CHANNEL_NAME:Intern-AI 免费通道}
+  base-url: ${AI_BASE_URL:https://discovery-api.intern-ai.org.cn/v1}
+  # 密钥不写在此处：放 application-local.yml 或环境变量 AI_API_KEY / DASHSCOPE_API_KEY
+  api-key: ${AI_API_KEY:}
+  model: ${AI_MODEL:deepseek-v4.1-flash-1017}
+  fallback-models: ${AI_FALLBACK_MODELS:qwen3.8-27b}
+  fallback-base-url: ${AI_FALLBACK_BASE_URL:}
+  no-thinking-models: ${AI_NO_THINKING_MODELS:deepseek-v4.1-flash-1017,qwen3.8-27b}
+  stream-enabled: ${AI_STREAM_ENABLED:true}
+
+logging:
+  level:
+    root: info
+    com.park.om: debug
+    com.park.om.mapper: debug
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
