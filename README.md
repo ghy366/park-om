@@ -4,6 +4,41 @@
 
 > **数据来源说明**：当前告警/指标由内置 `MockMetricCollector` 模拟生成，所有告警、通知、大屏均显式标注 `MOCK`，**不是真实 SNMP 采集**。采集层已抽象为 `DeviceMetricCollector` 接口，预留 `SnmpMetricCollector` 扩展点，接入真实设备无需改动规则引擎与前端。详见「企业接入」。
 
+## 界面预览
+
+**登录页 · Three.js 3D 场景**
+
+![登录页 3D 场景](docs/screenshots/gh-01-login-3d.png)
+
+**监控大屏 · 3D 园区 + 实时图表**
+
+![监控大屏](docs/screenshots/gh-03-screen.png)
+
+**首页总览 / 工单总览**
+
+![首页总览](docs/screenshots/gh-02-dashboard.png)
+![工单总览](docs/screenshots/gh-08-order-dashboard.png)
+
+**设备管理 / 园区资源**
+
+![网络设备管理](docs/screenshots/gh-04-device-list.png)
+![园区资源总览](docs/screenshots/gh-11-park-resource.png)
+
+**告警总览 / 告警列表 / 告警规则**
+
+![告警总览](docs/screenshots/gh-05-alarm-overview.png)
+![故障告警列表](docs/screenshots/gh-06-alarm-list.png)
+![告警规则](docs/screenshots/gh-07-alarm-rules.png)
+
+**工单列表 / 审核派单 / 数据分析 / 消息中心**
+
+![工单列表](docs/screenshots/gh-09-order-list.png)
+![审核派单](docs/screenshots/gh-10-order-review.png)
+![数据分析](docs/screenshots/gh-12-statistics.png)
+![消息中心](docs/screenshots/gh-13-notification.png)
+
+> 全部 13 张截图与索引见 [`docs/screenshots/`](docs/screenshots/README.md)。
+
 ## 技术栈
 
 | 层 | 选型 |
